@@ -1,0 +1,30 @@
+# Job one-shot que processa archive.zip, gera os vetores 89d e popula o pgvector
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest-dataset
+  namespace: ecommerce-recommender
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: ingest-dataset
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: ingest
+          image: ecommerce-recommender-ingest:local
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: postgres-secret
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

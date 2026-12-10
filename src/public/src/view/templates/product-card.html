@@ -1,0 +1,19 @@
+<div class="col-md-3">
+    <div class="card product-card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <h5 class="card-title mb-0 fs-6">{{title}}</h5>
+                {{scoreBadge}}
+            </div>
+            <h6 class="card-subtitle mb-2 text-muted">{{category}} &middot; {{topOccasion}}</h6>
+            <p class="card-text small mb-2">
+                <strong>Rating:</strong> {{avgRating}}/10 &middot;
+                <strong>Fit:</strong> {{dominantFit}}<br>
+                <strong>Avg Size:</strong> {{avgSize}} &middot;
+                <strong>Reviews:</strong> {{reviewCount}}
+            </p>
+            <p class="sample-review mb-3">"{{sampleReview}}"</p>
+            <button class="btn btn-primary btn-sm buy-now-btn" data-product-id="{{id}}">Buy Now</button>
+        </div>
+    </div>
+</div>

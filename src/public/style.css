@@ -1,0 +1,75 @@
+body {
+    padding-top: 20px;
+    padding-bottom: 50px;
+}
+
+.main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.product-card {
+    margin-bottom: 20px;
+    height: 100%;
+}
+
+.past-purchase {
+    background-color: #f8f9fa;
+    padding: 8px 10px;
+    margin: 4px 0;
+    border-radius: 5px;
+    font-size: 0.88em;
+    border-left: 3px solid #0d6efd;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.past-purchase:hover {
+    background-color: #f8d7da;
+    border-left: 3px solid #dc3545;
+}
+
+.past-purchase-highlight {
+    background-color: #d4edda;
+    border-left: 3px solid #28a745;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.buy-now-btn {
+    margin-top: auto;
+}
+
+#productList .col-md-3 {
+    margin-bottom: 20px;
+}
+
+.user-purchase-summary {
+    border-bottom: 1px solid #dee2e6;
+    padding: 8px 0;
+}
+
+.user-purchase-summary:last-child {
+    border-bottom: none;
+}
+
+.model-controls {
+    margin-bottom: 12px;
+}
+
+.sample-review {
+    font-size: 0.85em;
+    color: #555;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.user-purchases-data {
+    transition: max-height 0.3s ease;
+}

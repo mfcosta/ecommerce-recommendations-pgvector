@@ -1,0 +1,5 @@
+# Namespace isolado para o projeto de recomendação com pgvector
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce-recommender

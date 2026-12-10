@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-recommender}
+      POSTGRES_USER: ${POSTGRES_USER:-recommender}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recommender_dev_pass}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-recommender} -d ${POSTGRES_DB:-recommender}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  ingest:
+    build:
+      context: .
+      target: dev
+    command: ["node", "src/ingest/seed.js"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-recommender}
+      POSTGRES_USER: ${POSTGRES_USER:-recommender}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recommender_dev_pass}
+      INGEST_ZIP_PATH: /app/archive.zip
+      INGEST_MAX_ITEMS: ${INGEST_MAX_ITEMS:-600}
+      INGEST_MAX_USERS: ${INGEST_MAX_USERS:-120}
+      INGEST_MIN_USER_INTERACTIONS: ${INGEST_MIN_USER_INTERACTIONS:-5}
+      INGEST_FORCE: ${INGEST_FORCE:-false}
+    volumes:
+      - ./src:/app/src
+      - ./db:/app/db
+      - ./archive.zip:/app/archive.zip:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      target: dev
+    environment:
+      PORT: 3000
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-recommender}
+      POSTGRES_USER: ${POSTGRES_USER:-recommender}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recommender_dev_pass}
+      TOP_K_DEFAULT: ${TOP_K_DEFAULT:-50}
+      TRAINING_MAX_PAIRS: ${TRAINING_MAX_PAIRS:-3000}
+      TRAINING_NEGATIVES_PER_POSITIVE: ${TRAINING_NEGATIVES_PER_POSITIVE:-2}
+    ports:
+      - "${APP_HOST_PORT:-3000}:3000"
+    volumes:
+      - ./src:/app/src
+      - ./db:/app/db
+      - ./tests:/app/tests
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ingest:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

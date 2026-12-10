@@ -1,0 +1,38 @@
+{
+  "name": "ecommerce-recommendations-pgvector",
+  "version": "1.0.0",
+  "description": "Sistema de recomendação de moda com PostgreSQL + pgvector, TensorFlow.js, Docker Compose e Kubernetes",
+  "main": "src/server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server/index.js",
+    "dev": "node --watch src/server/index.js",
+    "ingest": "node src/ingest/seed.js",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.3",
+    "yauzl": "^3.2.0"
+  },
+  "keywords": [
+    "ecommerce",
+    "pgvector",
+    "postgresql",
+    "tensorflow",
+    "recommendation",
+    "kubernetes",
+    "docker"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mfcosta/ecommerce-recommendations-pgvector.git"
+  },
+  "homepage": "https://github.com/mfcosta/ecommerce-recommendations-pgvector#readme",
+  "bugs": {
+    "url": "https://github.com/mfcosta/ecommerce-recommendations-pgvector/issues"
+  },
+  "license": "MIT"
+}
